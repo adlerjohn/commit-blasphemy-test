@@ -1,0 +1,24 @@
+name: Commit Blasphemy
+description: Fail a pull request unless every commit message contains the required strings.
+branding:
+  icon: git-commit
+  color: red
+
+inputs:
+  keys:
+    description: >-
+      Keys from strings.json, separated by commas, spaces or newlines. Every commit
+      message in the pull request must contain the string of at least one of them.
+      If no keys are given, every commit message must contain all of the strings.
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: bash "$GITHUB_ACTION_PATH/check.sh"
+      env:
+        KEYS: ${{ inputs.keys }}
+        TOKEN: ${{ github.token }}
+        BASE_REF: ${{ github.event.pull_request.base.ref }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}

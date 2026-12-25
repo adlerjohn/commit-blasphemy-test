@@ -1,0 +1,23 @@
+name: Commit blasphemy
+
+on:
+  # See "Allowing pull_request_target" below. Don't add steps to this workflow that
+  # check out or run code from the PR.
+  pull_request_target:
+    # `edited` covers changing the PR's base branch, which changes its commits.
+    types: [opened, synchronize, reopened, edited]
+    # Results belong to a commit, not a PR. Without this, a pass for a PR into
+    # another branch would also count for a PR into main.
+    branches: [main]
+
+permissions:
+  contents: read # To fetch the PR's commits.
+
+jobs:
+  commit-blasphemy:
+    name: Commit blasphemy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: adlerjohn/commit-blasphemy-test@main
+        with:
+          keys: na, eu
