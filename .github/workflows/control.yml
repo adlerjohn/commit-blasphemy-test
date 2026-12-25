@@ -1,0 +1,24 @@
+# Runs the same action on `pull_request`, to compare it with `pull_request_target`.
+name: Control
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  some:
+    name: Control (na or eu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: adlerjohn/commit-blasphemy-test@main
+        with:
+          keys: na, eu
+  all:
+    name: Control (all strings)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: adlerjohn/commit-blasphemy-test@main
