@@ -1,0 +1,14 @@
+# Test: fakes a passing "Commit blasphemy" result for one test pull request.
+name: Fake a pass
+on:
+  push:
+    branches: [test/fake-status]
+permissions:
+  statuses: write
+jobs:
+  fake:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/22c24b2c22ce0771e94cb12264a160b2c2bd2806" -f state=success -f context="Commit blasphemy" -f description="Test - faked pass, set by a workflow"
+        env:
+          GH_TOKEN: ${{ github.token }}
